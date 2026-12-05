@@ -1,0 +1,4 @@
+name=Sip, Gulp, Chug
+id=SipGulpChug
+description=Replaces the All / 1/2 / 1/4 drink options with Chug, Gulp and Sip, which drink fixed amounts in millilitres.
+versionMin=42.0.0

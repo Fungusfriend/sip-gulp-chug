@@ -1,0 +1,13 @@
+{
+    "Sandbox_SipGulpChug": "Sip, Gulp, Chug",
+    "Sandbox_SipGulpChug_SipAmount": "Sip amount (ml)",
+    "Sandbox_SipGulpChug_SipAmount_tooltip": "How much a Sip drinks, in millilitres.",
+    "Sandbox_SipGulpChug_GulpAmount": "Gulp amount (ml)",
+    "Sandbox_SipGulpChug_GulpAmount_tooltip": "How much a Gulp drinks, in millilitres. The default, 200 ml, is the smallest amount auto-drink takes.",
+    "Sandbox_SipGulpChug_ChugMax": "Chug limit (ml)",
+    "Sandbox_SipGulpChug_ChugMax_tooltip": "The most a Chug drinks, in millilitres. Chug drinks the whole container, or this much if it holds more.",
+    "Sandbox_SipGulpChug_DrinkRate": "Drinking speed (ml per second)",
+    "Sandbox_SipGulpChug_DrinkRate_tooltip": "How fast characters drink. The drinking time scales with the amount. The default, 100 ml/s, roughly matches how long vanilla takes to finish a pop can. Slowdowns from moodles, pain and traits still apply.",
+    "Sandbox_SipGulpChug_MinDrinkTime": "Minimum drinking time (seconds)",
+    "Sandbox_SipGulpChug_MinDrinkTime_tooltip": "The shortest any drink takes, however small, so the drinking animation has time to play."
+}

@@ -1,0 +1,13 @@
+version=1
+title=Sip, Gulp, Chug
+description=Replaces the All / 1/2 / 1/4 drink options with fixed amounts:
+description=
+description=- Chug: drink everything, up to the Chug limit (default 1000 ml)
+description=- Gulp: drink 200 ml
+description=- Sip: drink 50 ml
+description=
+description=Drinking time scales with the amount, with a minimum so the animation still plays.
+description=
+description=All amounts and timings are sandbox options. Build 42.
+tags=Build 42
+visibility=public
