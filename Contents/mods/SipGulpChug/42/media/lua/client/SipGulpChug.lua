@@ -75,11 +75,14 @@ function SipGulpChug.buildSubMenu(subMenu, fluidContainer, playerObj, openingRec
 
     subMenu:clear()
 
-    local function add(key, ml, onSelect)
+    -- note: optional extra tooltip line (translation key).
+    local function add(key, ml, onSelect, note)
         local option = subMenu:addOption(getText(key), fluidContainer, onSelect or ISInventoryPaneContextMenu.onDrinkFluid,
             fractionFor(ml, amountMl), playerObj, openingRecipe, item)
         local tooltipKey = ml >= amountMl and "Tooltip_SipGulpChug_DrinksAll" or "Tooltip_SipGulpChug_Drinks"
-        addTooltip(option, getText(tooltipKey, tostring(math.min(ml, amountMl))))
+        local text = getText(tooltipKey, tostring(math.min(ml, amountMl)))
+        if note then text = text .. " <LINE> " .. getText(note) end
+        addTooltip(option, text)
     end
 
     -- Chug: always listed; drinks everything, or as much as the Chug limit allows.
@@ -98,7 +101,8 @@ function SipGulpChug.buildSubMenu(subMenu, fluidContainer, playerObj, openingRec
     end
 
     -- Taste: always listed, last. A token amount over a long drink, for roleplay.
-    add("ContextMenu_SipGulpChug_Taste", TASTE_ML, SipGulpChug.onTaste)
+    -- The note tells players the long drink is intended.
+    add("ContextMenu_SipGulpChug_Taste", TASTE_ML, SipGulpChug.onTaste, "Tooltip_SipGulpChug_TasteNote")
 end
 
 local vanillaDoDrinkFluidMenu = ISInventoryPaneContextMenu.doDrinkFluidMenu

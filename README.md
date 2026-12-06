@@ -15,7 +15,7 @@ Each option's tooltip shows the millilitres it drinks. "(all of it)" marks an op
 
 **Taste** is for roleplay: you go through a long drink (3 loops of 232 ticks, the per-loop time vanilla's `ISDrinkFluidAction`
 uses) while drinking almost nothing. It ignores the drinking-time settings below. With 10 ml or less left, Taste empties the
-container and its tooltip says "(all of it)".
+container and its tooltip says "(all of it)". Its tooltip adds "A slow, savouring drink." so the long time reads as intended.
 
 ## Companion to Snack, Dine, Gorge
 
