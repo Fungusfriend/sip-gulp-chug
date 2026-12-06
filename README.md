@@ -7,8 +7,15 @@ Project Zomboid (Build 42) mod. Replaces the vanilla **Drink → All / 1/2 / 1/4
 | Chug | Everything in the container, up to `ChugMax` ml (default 1000) | Always |
 | Gulp | `GulpAmount` ml (default 200) | Gulp would drink less than Chug |
 | Sip  | `SipAmount` ml (default 50)   | Sip would drink less than Gulp (or Chug, if Gulp is hidden) |
+| Taste | 10 ml, taking 3 drinking loops (about 14.5 s) | Always, last |
 
 Gulp and Sip are hidden when they would drink the same as the option above them.
+
+Each option's tooltip shows the millilitres it drinks. "(all of it)" marks an option that empties the container.
+
+**Taste** is for roleplay: you go through a long drink (3 loops of 232 ticks, the per-loop time vanilla's `ISDrinkFluidAction`
+uses) while drinking almost nothing. It ignores the drinking-time settings below. With 10 ml or less left, Taste empties the
+container and its tooltip says "(all of it)".
 
 ## Companion to Snack, Dine, Gorge
 
@@ -33,6 +40,12 @@ is 0.1 × 2 L = **200 ml**.
 allowed (sealed, too full, container over 3 L, and so on). If it built the submenu, the mod clears it and adds Chug/Gulp/Sip,
 reusing vanilla's `onDrinkFluid` and its opening-recipe arguments. Millilitres are converted to the fraction of current contents
 that `ISDrinkFluidAction` expects.
+
+Taste's action, `SipGulpChugTasteAction` in `media/lua/shared/TimedActions/`, derives from `ISDrinkFluidAction` and only
+changes the duration. It is shared because a multiplayer server rebuilds a timed action from its type and constructor
+arguments and asks it for its duration, so both sides agree on the time. The Taste option runs vanilla's `onDrinkFluid` with
+`ISDrinkFluidAction.new` briefly redirected to it, so the usual preparation (moving the container, opening recipe, masks) still
+happens.
 
 ## Layout
 
