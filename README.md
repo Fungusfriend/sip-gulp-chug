@@ -64,3 +64,7 @@ shared, so client and server agree in multiplayer. It applies to every drink tha
 - `SipGulpChug.MinDrinkTime`: default 2 s
 
 With the defaults, Sip (50 ml) takes 2 s, Gulp (200 ml) takes 2 s and a full 1000 ml Chug takes 10 s.
+
+## Testing
+
+See [TESTING.md](TESTING.md) for the multiplayer test cases and results.
