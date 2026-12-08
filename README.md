@@ -19,7 +19,7 @@ container and its tooltip says "(all of it)". Its tooltip adds "A slow, savoring
 
 ## Companion to Snack, Dine, Gorge
 
-[Snack, Dine, Gorge](../snack-dine-gorge) does the same for the **Eat** submenu of food. The two mods touch different
+[Snack, Dine, Gorge](https://github.com/Fungusfriend/snack-dine-gorge) does the same for the **Eat** submenu of food. The two mods touch different
 menus and share no code. You can run either one alone, or both together.
 
 ## Why 200 ml for Gulp
