@@ -68,3 +68,8 @@ With the defaults, Sip (50 ml) takes 2 s, Gulp (200 ml) takes 2 s and a full 100
 ## Testing
 
 See [TESTING.md](TESTING.md) for the multiplayer test cases and results.
+
+## License
+
+Copyright (C) 2026 Fungusfriend. Licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later):
+see [LICENSE](LICENSE). A copy ships with the mod in `Contents/mods/SipGulpChug/LICENSE`.
