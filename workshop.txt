@@ -10,5 +10,7 @@ description=
 description=Drinking time scales with the amount, with a minimum so the animation still plays. Tooltips show how much each option drinks, and say "(all of it)" when it empties the container.
 description=
 description=The Chug, Gulp and Sip amounts and the drinking speed are sandbox options. Build 42.
+description=
+description=License: GPL-3.0-or-later.
 tags=Build 42
 visibility=public

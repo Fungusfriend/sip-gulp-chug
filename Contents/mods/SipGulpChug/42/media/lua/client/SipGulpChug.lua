@@ -1,3 +1,6 @@
+-- Copyright (C) 2026 Fungusfriend
+-- SPDX-License-Identifier: GPL-3.0-or-later
+
 --[[
     Sip, Gulp, Chug
     Replaces the vanilla Drink submenu (All / 1/2 / 1/4) with fixed-volume options:

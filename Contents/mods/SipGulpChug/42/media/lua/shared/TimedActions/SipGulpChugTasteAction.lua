@@ -1,3 +1,6 @@
+-- Copyright (C) 2026 Fungusfriend
+-- SPDX-License-Identifier: GPL-3.0-or-later
+
 --[[
     Sip, Gulp, Chug: Taste
     A drink action for a token amount that lasts 3 drinking loops (232 ticks each, the per-loop

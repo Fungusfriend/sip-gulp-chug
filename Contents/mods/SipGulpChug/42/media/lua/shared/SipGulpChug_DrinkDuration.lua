@@ -1,3 +1,6 @@
+-- Copyright (C) 2026 Fungusfriend
+-- SPDX-License-Identifier: GPL-3.0-or-later
+
 --[[
     Sip, Gulp, Chug: drink duration
     Vanilla gives ISDrinkFluidAction a fixed duration (460 ticks for water, 160 for a pop
