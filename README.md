@@ -69,6 +69,11 @@ With the defaults, Sip (50 ml) takes 2 s, Gulp (200 ml) takes 2 s and a full 100
 
 See [TESTING.md](TESTING.md) for the multiplayer test cases and results.
 
+## Contributing
+
+Bug reports, fixes and translations are welcome: see the shared
+[contributing guide](https://github.com/Fungusfriend/pz-tools/blob/main/CONTRIBUTING.md) in pz-tools.
+
 ## License
 
 Copyright (C) 2026 Fungusfriend. Licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later):
