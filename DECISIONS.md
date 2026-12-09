@@ -9,8 +9,16 @@ superseded rather than editing it. "By" is "Fungusfriend" for Fungusfriend's own
 by Fungusfriend" when Claude Code proposed it and Fungusfriend agreed. Entries up to 2026-12-08 were backfilled from a
 review of the work sessions.
 
-A superseded entry gets ❌ and a strikethrough on its heading, as in `### ❌ ~~Old decision~~`, and a **Status:** line
-saying what replaced it.
+A superseded entry gets a strikethrough on its heading and a `[!CAUTION]` alert under it saying when and by what it
+was superseded, with a link. Don't otherwise change the heading: GitHub builds the anchor from the heading text, so
+an emoji or added word would break links to the entry.
+
+```markdown
+### ~~Old decision~~
+
+> [!CAUTION]
+> **Superseded** 2026-12-08 by [New decision](#new-decision).
+```
 
 ---
 
@@ -64,14 +72,18 @@ saying what replaced it.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
-### ❌ ~~No pz-tools references in the README~~
+### ~~No pz-tools references in the README~~
+
+> [!CAUTION]
+> **Superseded** 2026-12-08 by
+> [pz-tools is public](https://github.com/Fungusfriend/pz-tools/blob/main/DECISIONS.md#pz-tools-is-public): the
+> README links pz-tools by GitHub URL.
 
 - **Date:** 2026-12-05
 - **Decision:** The README doesn't mention pz-tools.
 - **Reason:** This repo was going to be public and pz-tools was private.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
-- **Status:** Superseded 2026-12-08: pz-tools is public, and the README links it by GitHub URL.
 
 ### "(all of it)" and Taste, from Snack, Dine, Gorge
 
