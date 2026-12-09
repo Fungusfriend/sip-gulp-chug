@@ -9,6 +9,9 @@ superseded rather than editing it. "By" is "Fungusfriend" for Fungusfriend's own
 by Fungusfriend" when Claude Code proposed it and Fungusfriend agreed. Entries up to 2026-12-08 were backfilled from a
 review of the work sessions.
 
+A superseded entry gets ❌ and a strikethrough on its heading, as in `### ❌ ~~Old decision~~`, and a **Status:** line
+saying what replaced it.
+
 ---
 
 ### Fixed amounts instead of fractions
@@ -61,7 +64,7 @@ review of the work sessions.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
-### No pz-tools references in the README
+### ❌ ~~No pz-tools references in the README~~
 
 - **Date:** 2026-12-05
 - **Decision:** The README doesn't mention pz-tools.
