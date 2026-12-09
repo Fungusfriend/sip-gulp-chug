@@ -9,10 +9,10 @@ Tested together with Snack, Dine, Gorge: one server run covers both mods (see "B
 
 ## Multiplayer setup
 
-Follow [`MP-TEST-SETUP.md`](https://github.com/Fungusfriend/pz-tools/blob/main/MP-TEST-SETUP.md) in
+Follow [`MP-TEST-SETUP.md`](https://github.com/Fungusfriend/pz-tools/blob/main/docs/MP-TEST-SETUP.md) in
 [pz-tools](https://github.com/Fungusfriend/pz-tools) (server choice, dedicated server, logs, relog check). For this mod:
 
-- Deploy with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/Deploy-PzMods.ps1):
+- Deploy with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/scripts/Deploy-PzMods.ps1):
   `Deploy-PzMods.ps1 sip-gulp-chug` (with `snack-dine-gorge` to test both).
 - Server `servertest.ini`: `Mods=SipGulpChug` (or `Mods=SnackDineGorge;SipGulpChug`).
 - Sandbox values, set on the server so they differ from the defaults (`servertest_SandboxVars.lua`):
