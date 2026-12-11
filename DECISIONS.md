@@ -27,7 +27,8 @@ text, so an emoji or added word would break links to the entry.
 - **Date:** 2026-12-05
 - **Decision:** Chug, Gulp and Sip replace the All, 1/2 and 1/4 drink options, and each drinks a fixed amount in
   millilitres.
-- **Reason:** Not recorded.
+- **Reason:** Allows players to consume consistent amounts so the amount left in the container doesn't affect the
+  drink amounts.
 - **Rejected:** Fractions of the container.
 - **By:** Fungusfriend
 
@@ -35,7 +36,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-05
 - **Decision:** Sip drinks 50 ml.
-- **Reason:** Not recorded.
+- **Reason:** A balanced amount that allows many sips from almost any container size.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
@@ -51,7 +52,8 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-05
 - **Decision:** Chug drinks as much as it can, up to a maximum of 1,000 ml.
-- **Reason:** Not recorded.
+- **Reason:** Chug is a replacement for All, except it comes with a cap. It's effectively the character's best attempt
+  at drinking the whole container.
 - **Rejected:** Disabling Chug when less than the maximum is available.
 - **By:** Fungusfriend
 
@@ -68,7 +70,8 @@ text, so an emoji or added word would break links to the entry.
 - **Date:** 2026-12-05
 - **Decision:** sip-gulp-chug and snack-dine-gorge work together but neither needs the other, and they share no code.
   Their READMEs link each other.
-- **Reason:** Not recorded.
+- **Reason:** They perform very similar functions and should be paired for consistency, but this allows users to choose
+  one, the other, or both.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
@@ -89,6 +92,6 @@ text, so an emoji or added word would break links to the entry.
 - **Decision:** Two features brought over from snack-dine-gorge. The tooltip says "(all of it)" when an option would
   finish the drink, using the game's finish-it rule. Taste is added for roleplay; its tooltip line is in-world flavour,
   "A slow, savoring drink."
-- **Reason:** Taste is for roleplay. Otherwise not recorded.
+- **Reason:** Taste is for roleplay. It's helpful to know when a drink will finish off the item.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
