@@ -1,5 +1,8 @@
 # Sip, Gulp, Chug
 
+> [!CAUTION]
+> Work in progress: this mod has not been fully tested yet. Expect bugs.
+
 Project Zomboid (Build 42) mod. Replaces the vanilla **Drink → All / 1/2 / 1/4** submenu with fixed volumes:
 
 | Option | Drinks | Shown when |
