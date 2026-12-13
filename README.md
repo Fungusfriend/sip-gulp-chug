@@ -70,7 +70,8 @@ With the defaults, Sip (50 ml) takes 2 s, Gulp (200 ml) takes 2 s and a full 100
 
 ## Testing
 
-See [TESTING.md](TESTING.md) for the multiplayer test cases and results.
+See [TESTING.md](TESTING.md) for the multiplayer test cases and results. Offline tests: `.\tests\run-tests.ps1` (needs
+LuaJIT). For now they only check the version in `mod.info`.
 
 ## Contributing
 
