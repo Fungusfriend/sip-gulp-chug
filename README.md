@@ -68,6 +68,12 @@ shared, so client and server agree in multiplayer. It applies to every drink tha
 
 With the defaults, Sip (50 ml) takes 2 s, Gulp (200 ml) takes 2 s and a full 1000 ml Chug takes 10 s.
 
+## Versions
+
+The Workshop item changes only when a version is released. Each release is tagged `vX.Y.Z` and listed under
+[Releases](https://github.com/Fungusfriend/sip-gulp-chug/releases), with its notes in [CHANGELOG.md](CHANGELOG.md).
+`main` can have changes that aren't released yet.
+
 ## Testing
 
 See [TESTING.md](TESTING.md) for the multiplayer test cases and results. Offline tests: `.\tests\run-tests.ps1` (needs
