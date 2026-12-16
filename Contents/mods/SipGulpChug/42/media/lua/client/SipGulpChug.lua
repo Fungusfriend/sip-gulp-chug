@@ -57,6 +57,7 @@ end
 -- (moving the container to the inventory, opening recipe, masks).
 local function asTaste(fn, ...)
     local drinkNew = ISDrinkFluidAction.new
+    ---@diagnostic disable-next-line: duplicate-set-field
     ISDrinkFluidAction.new = function(_, character, item, percentage)
         return SipGulpChugTasteAction:new(character, item, percentage)
     end
@@ -110,6 +111,7 @@ end
 
 local vanillaDoDrinkFluidMenu = ISInventoryPaneContextMenu.doDrinkFluidMenu
 
+---@diagnostic disable-next-line: duplicate-set-field
 ISInventoryPaneContextMenu.doDrinkFluidMenu = function(playerObj, fluidContainer, context)
     local firstNew = context.numOptions
     local result = vanillaDoDrinkFluidMenu(playerObj, fluidContainer, context)
