@@ -28,6 +28,7 @@ end
 
 local vanillaNew = ISDrinkFluidAction.new
 
+---@diagnostic disable-next-line: duplicate-set-field
 function ISDrinkFluidAction:new(character, item, percentage)
     local o = vanillaNew(self, character, item, percentage)
 
