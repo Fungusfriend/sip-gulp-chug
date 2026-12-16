@@ -95,3 +95,36 @@ text, so an emoji or added word would break links to the entry.
 - **Reason:** Taste is for roleplay. It's helpful to know when a drink will finish off the item.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
+
+### Yuyu for the preview image and poster
+
+- **Date:** 2026-12-15
+- **Decision:** `preview.png` and the `mod.info` poster are a text logo of the mod's name in Yuyu by Julia García
+  López (SIL Open Font License), drawn from `art/preview.html` with pz-tools' `Export-PzPreview.ps1`, and credited on
+  the Workshop page.
+- **Reason:** The font makes me think of a cozy café or bar.
+- **Rejected:** Fredoka, with each line heavier than the one before (offered by Claude).
+- **By:** Fungusfriend
+
+### ~~Use a Flaticon whiskey icon as the mod icon~~
+
+- **Status:** ❌ Superseded 2026-12-15 by [Use a Smash Icons beer icon as the mod icon](#use-a-smash-icons-beer-icon-as-the-mod-icon).
+- **Date:** 2026-12-15
+- **Decision:** The mod's `icon=` is Magnific's whiskey icon from Flaticon, credited on the Workshop page with
+  Flaticon's attribution ("Whiskey icons created by Magnific - Flaticon", linking
+  https://www.flaticon.com/free-icons/whiskey). The icon isn't covered by the GPL; the README says so. It ships as
+  `common/sipgulpchug_icon.png`, 32×32.
+- **Reason:** The drink menu is most often used for alcohol, so an alcoholic beverage makes a fitting icon.
+- **Rejected:** A text icon drawn from the preview page (offered by Claude).
+- **By:** Fungusfriend
+
+### Use a Smash Icons beer icon as the mod icon
+
+- **Date:** 2026-12-15
+- **Decision:** The mod's `icon=` is a pixel-art beer icon from Smash Icons (smashicons.com), credited on the
+  Workshop page ("Mod icon by Smash Icons", linking https://smashicons.com) though its license doesn't require
+  credit. The icon isn't covered by the GPL; the README says so. It ships as `common/sipgulpchug_icon.png`, scaled
+  from 416×416 to 32×32 by sampling one pixel per 16 px cell, so it stays sharp.
+- **Reason:** The whiskey icon may have been AI generated, which I want to avoid.
+- **Rejected:** The Flaticon whiskey icon.
+- **By:** Fungusfriend
