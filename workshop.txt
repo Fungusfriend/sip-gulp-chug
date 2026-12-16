@@ -1,6 +1,6 @@
 version=1
 title=Sip, Gulp, Chug
-description=Vanilla's Drink menu offers All, 1/2 and 1/4 of whatever the container holds, so half a jug can be a lot more than a mouthful. This mod replaces those options with fixed amounts in milliliters, and makes drinking take as long as the amount you drink.
+description=Replaces the All / 1/2 / 1/4 drink options with Chug, Gulp and Sip, which drink fixed amounts in milliliters. Also adds a Taste option for roleplay, which drinks a token amount while playing a long drinking animation.
 description=
 description=[img]TODO: Drink submenu showing Chug, Gulp, Sip and Taste, with a tooltip[/img]
 description=
@@ -9,6 +9,10 @@ description=[list]
 description=[*][b]Chug[/b]: drinks the whole container, up to 1000 ml.
 description=[*][b]Gulp[/b]: drinks 200 ml, the smallest amount your character drinks on their own when thirsty.
 description=[*][b]Sip[/b]: drinks 50 ml.
+description=[/list]
+description=
+description=[h2]Bonus features[/h2]
+description=[list]
 description=[*][b]Taste[/b]: drinks 10 ml over a long, slow drink (about 14.5 seconds), for roleplay. Always listed last.
 description=[*][b]Tooltips[/b]: each option shows how many ml it drinks, and "(all of it)" when it empties the container. Gulp and Sip are hidden when they would drink the same as the option above them.
 description=[*][b]Drinking time[/b]: scales with the amount, at 100 ml per second with a 2 second minimum so the animation still plays. A Sip or Gulp takes 2 seconds and a full Chug 10. Slowdowns from moodles, pain and traits still apply.
@@ -28,14 +32,10 @@ description=
 description=[h2]Compatibility[/h2]
 description=[list]
 description=[*]Build 42.
-description=[*]Server and client: everyone needs it. The server times drinks too, so it must have the mod.
 description=[*]Safe to add to an existing save. It saves nothing on items or characters, so removing it just brings back vanilla's menu and drinking times.
-description=[*]Replaces vanilla's Drink submenu for fluid containers, and changes the drinking time of every drink from a fluid container, not only these options. Mods that change the same things may conflict.
+description=[*]Replaces vanilla's Drink submenu for fluid containers, and changes the drinking time of every drink from a fluid container. Mods that change the same things may conflict.
 description=[*]Companion to [url=https://github.com/Fungusfriend/snack-dine-gorge]Snack, Dine, Gorge[/url], which does the same for eating. Each works with or without the other.
 description=[/list]
-description=
-description=[h2]Single player and multiplayer[/h2]
-description=Works the same in both. Tested on a dedicated server with one player, together with Snack, Dine, Gorge: the server's sandbox settings, the amounts drunk and the drinking times all carried over correctly, including after relogging.
 description=
 description=[h2]Known issues and limitations[/h2]
 description=[list]
@@ -43,12 +43,16 @@ description=[*]No known bugs.
 description=[*]Not yet tested with several players at once or over a laggy connection.
 description=[/list]
 description=
+description=[h2]Credits[/h2]
+description=Mod icon by [url=https://smashicons.com]Smash Icons[/url]
+description=Preview image and poster font: [url=https://fonts.google.com/specimen/Yuyu]Yuyu[/url] by Julia García López (SIL Open Font License)
+description=
 description=[h2]Bug reports and ideas[/h2]
 description=[url=https://github.com/Fungusfriend/sip-gulp-chug/issues/new/choose]Open an issue on GitHub[/url] to submit bugs and feature ideas. The linked form will ask for details.
 description=
 description=[h2]Source[/h2]
 description=Source code and details of how it works: [url=https://github.com/Fungusfriend/sip-gulp-chug]GitHub[/url]
-description=License: GPL-3.0-or-later.
+description=License: GPL-3.0-or-later, except the mod icon, which is Smash Icons', and the font used for the preview image, which is by Julia García López (see Credits).
 description=
 description=[h2]AI disclosure[/h2]
 description=Assisted by Claude Opus 5.5. The AI reads PZ bytecode and writes code, docs, commits, and pull requests on my behalf. Everything it generates, I review. I test my mods thoroughly before upload. I'm an experienced software developer, and I ensure it applies good coding and security practices.

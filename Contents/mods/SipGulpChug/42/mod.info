@@ -1,5 +1,9 @@
 name=Sip, Gulp, Chug
 id=SipGulpChug
-description=Replaces the All / 1/2 / 1/4 drink options with Chug, Gulp and Sip, which drink fixed amounts in milliliters.
-versionMin=42.0.0
-modversion=0.1.0
+description=Replaces the All / 1/2 / 1/4 drink options with Chug, Gulp and Sip, which drink fixed amounts in milliliters. Also adds a Taste option for roleplay, which drinks a token amount while playing a long drinking animation.
+author=Fungusfriend
+url=https://github.com/Fungusfriend/sip-gulp-chug
+poster=sipgulpchug_poster.png
+icon=sipgulpchug_icon.png
+versionMin=42.0
+modversion=0.1.1

@@ -1,8 +1,5 @@
 # Sip, Gulp, Chug
 
-> [!CAUTION]
-> Work in progress: this mod has not been fully tested yet. Expect bugs.
-
 Project Zomboid (Build 42) mod. Replaces the vanilla **Drink → All / 1/2 / 1/4** submenu with fixed volumes:
 
 | Option | Drinks | Shown when |
@@ -88,3 +85,10 @@ Bug reports, fixes and translations are welcome: see the shared
 
 Copyright (C) 2026 Fungusfriend. Licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later):
 see [LICENSE](LICENSE). A copy ships with the mod in `Contents/mods/SipGulpChug/LICENSE`.
+
+### Exception: the mod icon
+
+`Contents/mods/SipGulpChug/common/sipgulpchug_icon.png` is a pixel-art beer icon by
+[Smash Icons](https://smashicons.com), scaled to 32×32. It's used under the
+[Smash Icons Free Licence](https://smashicons.com/license), with a credit on the Workshop page, and is not licensed
+under the GPL.

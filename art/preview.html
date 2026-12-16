@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  Copyright (C) 2026 Fungusfriend
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  Source of the Workshop thumbnail, preview.png (512x512), and the mod's poster (256x256, ?size=256, which scales
+  the whole page down). Render them with pz-tools' scripts\Export-PzPreview.ps1 sip-gulp-chug (and -Poster); the
+  steps are in pz-tools' docs\WORKSHOP-PAGE.md, "Preview image and poster".
+  The font, Yuyu by Julia García López (SIL Open Font License), loads from Google Fonts, so rendering needs internet
+  access. Colors are ambers that deepen from Sip to Chug, to go with the mod icon's beer.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sip, Gulp, Chug preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuyu&display=block">
+<style>
+  :root {
+    --font: "Yuyu";
+    /* Yuyu has one weight and no variable axes. */
+    --font-settings: normal;
+    --font-size: 174px;      /* the longest line should nearly fill the width */
+    --line-height: 0.86;
+    --padding: 24px;
+    --raise: 18px;           /* Yuyu's long descenders sit the block low; this centers the ink */
+    --stroke: 3px;           /* same-color outline: thickens the thin strokes so they hold up at thumbnail size */
+
+    --background: #1f2430;
+    --sip: #ffeda8;          /* pale cream */
+    --gulp: #ffcb3d;         /* gold */
+    --chug: #ffaf2c;         /* amber */
+  }
+  html, body {
+    margin: 0;
+    width: 512px;
+    height: 512px;
+    overflow: hidden;
+    background: var(--background);
+  }
+  .logo {
+    box-sizing: border-box;
+    width: 512px;
+    height: 512px;
+    padding: 0 var(--padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: var(--font), sans-serif;
+    font-variation-settings: var(--font-settings);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    -webkit-text-stroke: var(--stroke) currentColor;
+    transform: translateY(calc(-1 * var(--raise)));
+  }
+  .logo span { display: block; white-space: nowrap; text-align: center; }
+  .sip  { color: var(--sip); }
+  .gulp { color: var(--gulp); }
+  .chug { color: var(--chug); }
+</style>
+<script>
+  // ?size=256 draws the same 512px layout scaled down, so text stays sharp at the smaller size.
+  const size = Number(new URLSearchParams(location.search).get("size")) || 512;
+  document.documentElement.style.zoom = size / 512;
+</script>
+</head>
+<body>
+<div class="logo" aria-label="Sip, Gulp, Chug">
+  <span class="sip">Sip,</span>
+  <span class="gulp">Gulp,</span>
+  <span class="chug">Chug</span>
+</div>
+</body>
+</html>
