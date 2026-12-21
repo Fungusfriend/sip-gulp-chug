@@ -22,7 +22,7 @@ Follow [`MP-TEST-SETUP.md`](https://github.com/Fungusfriend/pz-tools/blob/main/d
       MinDrinkTime = 5.0,
   },
   ```
-- Client mod option, set in case 3: Sip amount 30 ml (Options → Mods → Sip, Gulp, Chug).
+- Client mod option, set in case 3: Sip limit 30 ml (Options → Mods → Sip, Gulp, Chug).
 
 ## Cases
 
@@ -34,7 +34,7 @@ works, but it makes the character drunk, and moodle slowdowns change drink times
 |---|---|---|
 | 1 | **No errors.** Joining shows no Lua errors in either console. Search for `SipGulpChug`, `ERROR` and `tried to call nil`. On a world started with 1.0.0, `ERROR unknown SandboxOption` for `SipGulpChug.SipAmount`, `GulpAmount` and `ChugMax` is expected once, from the removed options. | |
 | 2 | **Sandbox page.** The Sandbox Options page, viewed from the client in admin, shows the two drinking-time values set on the server, and no amount options. | |
-| 3 | **Mod options.** Options → Mods → Sip, Gulp, Chug shows three sliders: Sip amount 50, Gulp amount 200, Chug limit 1000. Set Sip to 30 and apply: Sip's tooltip shows 30 ml without restarting. Restart the game and rejoin: the slider and the tooltip still say 30. | |
+| 3 | **Mod options.** Options → Mods → Sip, Gulp, Chug shows three sliders: Sip limit 50, Gulp limit 200, Chug limit 1000. Set Sip to 30 and apply: Sip's tooltip shows 30 ml without restarting. Restart the game and rejoin: the slider and the tooltip still say 30. | |
 | 4 | **Duration.** With rate 50 ml/s, a 200 ml Gulp should take about 4 s, but MinDrinkTime is 5, so it takes 5 s. Time it. It must last the whole time and finish normally, not end early, rubber-band or restart. An action that ends early means the server is using the vanilla duration instead of the shared file. | 2026-12-15 |
 | 5 | **Long drink.** Chug 1000 ml: about 20 s at 50 ml/s. The progress bar runs to the end without being interrupted. | 2026-12-15 |
 | 6 | **Amount.** After each drink, relog. The container's remaining ml matches the amount drunk, and Thirst dropped to match. | 2026-12-15 |
@@ -61,6 +61,6 @@ works, but it makes the character drunk, and moodle slowdowns change drink times
 - **Drinking time uses the defaults on the client:** the client isn't seeing `SandboxVars.SipGulpChug` from the server.
   Check that `sandbox-options.txt` loaded on the server (its console lists sandbox options at startup).
 - **A mod option resets after a restart:** check `ModOptions.ini` in the client's profile folder for
-  `slider|SipGulpChug|SipAmount|30`. If it's there, the mod isn't reading it back at `OnGameStart`.
+  `slider|SipGulpChug|SipMax|30`. If it's there, the mod isn't reading it back at `OnGameStart`.
 - **Drink action cut short:** the server didn't run `SipGulpChug_DrinkDuration.lua`. Check that it is under
   `media/lua/shared` on the server copy.

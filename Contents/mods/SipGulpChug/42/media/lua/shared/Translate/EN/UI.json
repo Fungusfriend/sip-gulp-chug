@@ -1,9 +1,9 @@
 {
     "UI_SipGulpChug_Options": "Sip, Gulp, Chug",
-    "UI_SipGulpChug_SipAmount": "Sip amount (ml)",
-    "UI_SipGulpChug_SipAmount_tooltip": "How much a Sip drinks, in milliliters. Keep it below Gulp: a Sip that drinks no less than Gulp is not listed.",
-    "UI_SipGulpChug_GulpAmount": "Gulp amount (ml)",
-    "UI_SipGulpChug_GulpAmount_tooltip": "How much a Gulp drinks, in milliliters. The default, 200 ml, is the smallest amount auto-drink takes. Keep it below the Chug limit: a Gulp that drinks no less than Chug is not listed.",
+    "UI_SipGulpChug_SipMax": "Sip limit (ml)",
+    "UI_SipGulpChug_SipMax_tooltip": "The most a Sip drinks, in milliliters. Sip drinks this much, or the whole container if it holds less. Keep it below the Gulp limit: a Sip that drinks no less than Gulp is not listed.",
+    "UI_SipGulpChug_GulpMax": "Gulp limit (ml)",
+    "UI_SipGulpChug_GulpMax_tooltip": "The most a Gulp drinks, in milliliters. Gulp drinks this much, or the whole container if it holds less. The default, 200 ml, is the smallest amount auto-drink takes. Keep it below the Chug limit: a Gulp that drinks no less than Chug is not listed.",
     "UI_SipGulpChug_ChugMax": "Chug limit (ml)",
     "UI_SipGulpChug_ChugMax_tooltip": "The most a Chug drinks, in milliliters. Chug drinks the whole container, or this much if it holds more."
 }

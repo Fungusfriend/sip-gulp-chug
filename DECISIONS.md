@@ -142,3 +142,12 @@ text, so an emoji or added word would break links to the entry.
 - **Rejected:** Moving all five options (drinking time only in single player, or the client sending its timing to the
   server); text entry for the amounts (offered by Claude).
 - **By:** Claude, accepted by Fungusfriend
+
+### The amount options are named SipMax, GulpMax and ChugMax
+
+- **Date:** 2026-12-20
+- **Decision:** The per-player options are `SipMax`, `GulpMax` and `ChugMax`, shown as "Sip limit (ml)", "Gulp limit
+  (ml)" and "Chug limit (ml)", instead of `SipAmount` and `GulpAmount` ("Sip amount", "Gulp amount") beside `ChugMax`.
+- **Reason:** Each sets the most its option drinks, so ending every name in Max is consistent and more specific.
+- **Rejected:** `SipAmount` and `GulpAmount`.
+- **By:** Fungusfriend
