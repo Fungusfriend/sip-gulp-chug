@@ -1,4 +1,5 @@
 version=1
+id=3860099673
 title=Sip, Gulp, Chug
 description=Replaces the All / 1/2 / 1/4 drink options with Chug, Gulp and Sip, which drink fixed amounts in milliliters. Also adds a Taste option for roleplay, which drinks a token amount while playing a long drinking animation.
 description=
