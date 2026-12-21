@@ -128,3 +128,39 @@ text, so an emoji or added word would break links to the entry.
 - **Reason:** The whiskey icon may have been AI generated, which I want to avoid.
 - **Rejected:** The Flaticon whiskey icon.
 - **By:** Fungusfriend
+
+### Amounts are per-player mod options; drinking time stays sandbox
+
+- **Date:** 2026-12-20
+- **Decision:** The Sip and Gulp amounts and the Chug limit move from sandbox options to per-player mod options
+  (Options > Mods), as sliders from 10 to 3,000 ml in steps of 10. Drinking speed and minimum drinking time stay
+  sandbox options. Version 2.0.0, since three sandbox options are removed.
+- **Reason:** The amounts can be per player because a multiplayer server drinks the fraction the client sends. The
+  drinking time can't: the server works out each drink's duration itself (`NetTimedAction.getDuration`, build
+  27379912) and can't read a client's mod options, so client timing would desync, and letting the client send its
+  timing would let players make drinks instant. Sliders keep values in range.
+- **Rejected:** Moving all five options (drinking time only in single player, or the client sending its timing to the
+  server); text entry for the amounts (offered by Claude).
+- **By:** Claude, accepted by Fungusfriend
+
+### ~~The amount options are named SipMax, GulpMax and ChugMax~~
+
+- **Status:** ❌ Superseded 2026-12-20 by
+  [The Sip and Gulp options are named SipAmount and GulpAmount](#the-sip-and-gulp-options-are-named-sipamount-and-gulpamount).
+- **Date:** 2026-12-20
+- **Decision:** The per-player options are `SipMax`, `GulpMax` and `ChugMax`, shown as "Sip limit (ml)", "Gulp limit
+  (ml)" and "Chug limit (ml)", instead of `SipAmount` and `GulpAmount` ("Sip amount", "Gulp amount") beside `ChugMax`.
+- **Reason:** Each sets the most its option drinks, so ending every name in Max is consistent and more specific.
+- **Rejected:** `SipAmount` and `GulpAmount`.
+- **By:** Fungusfriend
+
+### The Sip and Gulp options are named SipAmount and GulpAmount
+
+- **Date:** 2026-12-20
+- **Decision:** The per-player options are `SipAmount`, `GulpAmount` and `ChugMax`, shown as "Sip amount (ml)",
+  "Gulp amount (ml)" and "Chug limit (ml)".
+- **Reason:** Only Chug is a maximum: it drinks its limit or what's left, whichever is less. Sip and Gulp always drink
+  exactly their setting, and are hidden when the option above them would drink as much, so "Amount" describes them
+  and "Max" would suggest they shrink to fit the container.
+- **Rejected:** `SipMax` and `GulpMax`, for names consistent with `ChugMax`.
+- **By:** Claude, accepted by Fungusfriend
