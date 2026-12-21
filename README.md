@@ -4,9 +4,9 @@ Project Zomboid (Build 42) mod. Replaces the vanilla **Drink → All / 1/2 / 1/4
 
 | Option | Drinks | Shown when |
 |---|---|---|
-| Chug | Everything in the container, up to `ChugMax` ml (default 1000) | Always |
-| Gulp | `GulpAmount` ml (default 200) | Gulp would drink less than Chug |
-| Sip  | `SipAmount` ml (default 50)   | Sip would drink less than Gulp (or Chug, if Gulp is hidden) |
+| Chug | Everything in the container, up to the Chug limit (default 1000 ml) | Always |
+| Gulp | The Gulp amount (default 200 ml) | Gulp would drink less than Chug |
+| Sip  | The Sip amount (default 50 ml)   | Sip would drink less than Gulp (or Chug, if Gulp is hidden) |
 | Taste | 10 ml, taking 3 drinking loops (about 14.5 s) | Always, last |
 
 Gulp and Sip are hidden when they would drink the same as the option above them.
@@ -28,11 +28,19 @@ In Build 42 auto-drink isn't a fixed amount. `IsoGameCharacter.autoDrink()` star
 `min(thirst × 2 L, contents)`, which is enough to quench thirst completely. So the smallest auto-drink, when it first kicks in,
 is 0.1 × 2 L = **200 ml**.
 
-## Sandbox options (page "Sip, Gulp, Chug")
+## Mod options (Options → Mods, per player)
 
-- `SipGulpChug.SipAmount`: default 50 ml
-- `SipGulpChug.GulpAmount`: default 200 ml
-- `SipGulpChug.ChugMax`: default 1000 ml
+- **Sip amount (ml)**: default 50.
+- **Gulp amount (ml)**: default 200.
+- **Chug limit (ml)**: default 1000.
+
+Sliders from 10 to 3000 ml, in steps of 10. Keep Sip below Gulp below the Chug limit: a Gulp or Sip that drinks no less than
+the option above it is hidden.
+
+The amounts are saved on each player's machine (`ModOptions.ini`), so in multiplayer each player chooses for themselves, and
+the server needs no change. They can be per player because the server drinks the fraction the client sends. The drinking
+time can't: the server works out each drink's duration itself and can't read a client's options, so it stays a sandbox
+option (see [Drinking time](#drinking-time)).
 
 ## How it works
 
@@ -40,6 +48,10 @@ is 0.1 × 2 L = **200 ml**.
 allowed (sealed, too full, container over 3 L, and so on). If it built the submenu, the mod clears it and adds Chug/Gulp/Sip,
 reusing vanilla's `onDrinkFluid` and its opening-recipe arguments. Millilitres are converted to the fraction of current contents
 that `ISDrinkFluidAction` expects.
+
+The per-player options are in `media/lua/client/SipGulpChugOptions.lua`, built with Build 42's `PZAPI.ModOptions`. The game
+reads `ModOptions.ini` when it builds its Options screen; the mod reads it again at `OnGameStart`, so saved values apply before
+that screen is opened.
 
 Taste's action, `SipGulpChugTasteAction` in `media/lua/shared/TimedActions/`, derives from `ISDrinkFluidAction` and only
 changes the duration. It is shared because a multiplayer server rebuilds a timed action from its type and constructor
@@ -60,6 +72,8 @@ Vanilla drinks take a fixed time whatever the amount (water: 460 ticks, about 9.
 normal game speed). Slowdowns from moodles, pain and traits are still applied afterwards by `ISBaseTimedAction:create()`. This file is
 shared, so client and server agree in multiplayer. It applies to every drink that goes through `ISDrinkFluidAction`.
 
+Sandbox options (page "Sip, Gulp, Chug"):
+
 - `SipGulpChug.DrinkRate`: default 100 ml/s (about vanilla's pop-can pace)
 - `SipGulpChug.MinDrinkTime`: default 2 s
 
@@ -74,7 +88,7 @@ The Workshop item changes only when a version is released. Each release is tagge
 ## Testing
 
 See [TESTING.md](TESTING.md) for the multiplayer test cases and results. Offline tests: `.\tests\run-tests.ps1` (needs
-LuaJIT). For now they only check the version in `mod.info`.
+LuaJIT). They check the menu, the drinking time, Taste, the options, and the version in `mod.info`.
 
 ## Contributing
 

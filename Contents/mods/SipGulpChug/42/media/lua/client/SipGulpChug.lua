@@ -9,7 +9,7 @@
       Sip  - drink a fixed amount (default 50 ml)
       Taste - always listed last: 10 ml over a long drink (3 drinking loops), for roleplay.
               Its action, SipGulpChugTasteAction, is in shared so a server agrees on the time.
-    Amounts are sandbox options (SandboxVars.SipGulpChug). Each tooltip shows the millilitres
+    Amounts are per-player mod options (SipGulpChugOptions.lua). Each tooltip shows the millilitres
     drunk, with "(all of it)" when the option empties the container.
 
     The vanilla menu builder still decides whether drinking is allowed at all (sealed,
@@ -18,21 +18,12 @@
 
 require "ISUI/ISInventoryPaneContextMenu"
 require "TimedActions/SipGulpChugTasteAction"
+require "SipGulpChugOptions"
 
 SipGulpChug = SipGulpChug or {}
 
-local DEFAULTS = { SipAmount = 50, GulpAmount = 200, ChugMax = 1000 }
-
 -- Millilitres a Taste drinks.
 local TASTE_ML = 10
-
-local function setting(name)
-    local vars = SandboxVars and SandboxVars.SipGulpChug
-    local v = vars and tonumber(vars[name])
-    if not v or v <= 0 then v = DEFAULTS[name] end
-    v = math.floor(v)
-    return v
-end
 
 -- Fluid amounts are stored in litres as floats; work in whole millilitres.
 local function toMl(litres)
@@ -73,9 +64,8 @@ end
 
 function SipGulpChug.buildSubMenu(subMenu, fluidContainer, playerObj, openingRecipe, item)
     local amountMl = toMl(fluidContainer:getFluidContainer():getAmount())
-    local sipMl = setting("SipAmount")
-    local gulpMl = setting("GulpAmount")
-    local chugMax = setting("ChugMax")
+    local amounts = SipGulpChug.amounts()
+    local sipMl, gulpMl, chugMax = amounts.sip, amounts.gulp, amounts.chugMax
 
     subMenu:clear()
 

@@ -128,3 +128,17 @@ text, so an emoji or added word would break links to the entry.
 - **Reason:** The whiskey icon may have been AI generated, which I want to avoid.
 - **Rejected:** The Flaticon whiskey icon.
 - **By:** Fungusfriend
+
+### Amounts are per-player mod options; drinking time stays sandbox
+
+- **Date:** 2026-12-20
+- **Decision:** The Sip and Gulp amounts and the Chug limit move from sandbox options to per-player mod options
+  (Options > Mods), as sliders from 10 to 3,000 ml in steps of 10. Drinking speed and minimum drinking time stay
+  sandbox options. Version 2.0.0, since three sandbox options are removed.
+- **Reason:** The amounts can be per player because a multiplayer server drinks the fraction the client sends. The
+  drinking time can't: the server works out each drink's duration itself (`NetTimedAction.getDuration`, build
+  27379912) and can't read a client's mod options, so client timing would desync, and letting the client send its
+  timing would let players make drinks instant. Sliders keep values in range.
+- **Rejected:** Moving all five options (drinking time only in single player, or the client sending its timing to the
+  server); text entry for the amounts (offered by Claude).
+- **By:** Claude, accepted by Fungusfriend

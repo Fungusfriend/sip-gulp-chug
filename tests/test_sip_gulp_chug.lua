@@ -29,6 +29,33 @@ getText = function(key, ...)
 end
 instanceof = function(o, cls) return o and o.class == cls end
 
+-- Events: handlers by event name.
+local handlers = {}
+Events = setmetatable({}, { __index = function(t, name)
+    local e = { Add = function(fn) handlers[name] = fn end }
+    rawset(t, name, e)
+    return e
+end })
+
+-- PZAPI.ModOptions: each control keeps its value; the screen's texts are recorded so they can be checked.
+local controls, optionTexts, modOptionsLoads = {}, {}, 0
+PZAPI = { ModOptions = {
+    create = function(_, id, name)
+        optionTexts[#optionTexts + 1] = name
+        local o = { id = id }
+        function o:addSlider(cid, label, min, max, step, default, tooltip)
+            optionTexts[#optionTexts + 1] = label
+            optionTexts[#optionTexts + 1] = tooltip
+            local c = { value = default, min = min, max = max, step = step, default = default }
+            function c:getValue() return self.value end
+            controls[cid] = c
+            return c
+        end
+        return o
+    end,
+    load = function() modOptionsLoads = modOptionsLoads + 1 end,
+} }
+
 -- ISContextMenu: options[1..numOptions-1], submenus found by subOption.
 local subMenus = {}
 local Menu = {}
@@ -124,9 +151,17 @@ require "SipGulpChug_DrinkDuration"
 require "TimedActions/SipGulpChugTasteAction"
 require "SipGulpChug"
 
+-- Sets the amount sliders (nil: its default).
+local function setAmounts(amounts)
+    amounts = amounts or {}
+    for id, c in pairs(controls) do
+        if amounts[id] ~= nil then c.value = amounts[id] else c.value = c.default end
+    end
+end
+
 -- Builds the Drink menu for a container and returns the rebuilt submenu (nil if there is none).
-local function drinkMenu(ml, sandbox)
-    SandboxVars = { SipGulpChug = sandbox or {} }
+local function drinkMenu(ml, amounts)
+    setAmounts(amounts)
     local context = newMenu()
     context:addOption("Something before", nil, nil)
     local item = container(ml)
@@ -229,7 +264,21 @@ menu = drinkMenu(0.2)
 check("a trace (0.2 ml) rounds to 0: every option drinks it all",
     menu.options[1].param1 == 1 and menu.options[2].param1 == 1)
 
--- Sandbox amounts.
+-- Mod options ---------------------------------------------------------------
+check("options: three sliders registered", controls.SipAmount ~= nil and controls.GulpAmount ~= nil
+    and controls.ChugMax ~= nil)
+check("options: slider defaults 50, 200, 1000", controls.SipAmount.default == 50 and controls.GulpAmount.default == 200
+    and controls.ChugMax.default == 1000)
+local slidersOk = true
+for _, c in pairs(controls) do
+    slidersOk = slidersOk and c.min == 10 and c.max == 3000 and c.step == 10 and c.default % c.step == 0
+end
+check("options: sliders run 10 to 3000 ml in steps of 10, defaults on a step", slidersOk)
+check("options: saved values reloaded at game start", modOptionsLoads == 0 and handlers.OnGameStart ~= nil)
+handlers.OnGameStart()
+check("options: OnGameStart reads ModOptions.ini", modOptionsLoads == 1)
+
+-- Player amounts.
 menu = drinkMenu(1000, { SipAmount = 100, GulpAmount = 300, ChugMax = 500 })
 check("custom: Chug 500 of 1000", near(menu.options[1].param1, 0.5))
 check("custom: Gulp 300", near(menu.options[2].param1, 0.3))
@@ -244,7 +293,7 @@ menu = drinkMenu(1000, { SipAmount = 0, GulpAmount = -5, ChugMax = "x" })
 check("bad amounts fall back to the defaults", tip(menu.options[1]) == "Tooltip_SipGulpChug_DrinksAll|1000"
     and tip(menu.options[2]) == "Tooltip_SipGulpChug_Drinks|200" and tip(menu.options[3]) == "Tooltip_SipGulpChug_Drinks|50")
 menu = drinkMenu(1000, { SipAmount = 75.7 })
-check("fractional amounts are floored (75.7 -> 75)", tip(menu.options[3]) == "Tooltip_SipGulpChug_Drinks|75")
+check("fractional amounts are rounded (75.7 -> 76)", tip(menu.options[3]) == "Tooltip_SipGulpChug_Drinks|76")
 
 -- What vanilla decided is kept.
 vanillaMenu.recipe, vanillaMenu.realItem = "openRecipe", "realItem"
@@ -286,6 +335,14 @@ vanillaMenu.failDrink = false
 check("onTaste passes an error on", not ok and tostring(err):find("vanilla broke") ~= nil)
 check("onTaste restores ISDrinkFluidAction.new after an error", ISDrinkFluidAction.new == drinkNew)
 
+-- Without PZAPI.ModOptions the amounts are the defaults.
+local savedPZAPI, savedAmounts = PZAPI, SipGulpChug.amounts
+PZAPI = nil
+dofile(root .. "/client/SipGulpChugOptions.lua")
+local fallback = SipGulpChug.amounts()
+check("without PZAPI: amounts are the defaults", fallback.sip == 50 and fallback.gulp == 200 and fallback.chugMax == 1000)
+PZAPI, SipGulpChug.amounts = savedPZAPI, savedAmounts
+
 -- Mod files -----------------------------------------------------------------
 local function readFile(path)
     local f = io.open(path, "rb")
@@ -296,7 +353,7 @@ local function readFile(path)
 end
 local media = repo .. "/Contents/mods/SipGulpChug/42/media"
 local translations = {}
-for _, file in ipairs({ "ContextMenu", "Sandbox", "Tooltip" }) do
+for _, file in ipairs({ "ContextMenu", "Sandbox", "Tooltip", "UI" }) do
     local text = readFile(media .. "/lua/shared/Translate/EN/" .. file .. ".json")
     check("Translate/EN/" .. file .. ".json found", text ~= nil)
     for key in (text or ""):gmatch('"([^"]+)"%s*:') do translations[key] = true end
@@ -305,7 +362,8 @@ local missing = {}
 for key in pairs(usedKeys) do
     if key:find("SipGulpChug", 1, true) and not translations[key] then missing[#missing + 1] = key end
 end
-check("every text the menu used is translated (missing: " .. table.concat(missing, ", ") .. ")", #missing == 0)
+for _, key in ipairs(optionTexts) do usedKeys[key] = true end
+check("every text the menu and options used is translated (missing: " .. table.concat(missing, ", ") .. ")", #missing == 0)
 
 -- sandbox-options.txt: each option translated, and its default is what the Lua falls back to.
 local sandbox = readFile(media .. "/sandbox-options.txt") or ""
@@ -316,17 +374,14 @@ for name, body in sandbox:gmatch("option%s+SipGulpChug%.(%w+)%s*=%s*(%b{})") do
         translations["Sandbox_SipGulpChug_" .. name] and translations["Sandbox_SipGulpChug_" .. name .. "_tooltip"])
 end
 check("sandbox page translated", translations["Sandbox_SipGulpChug"] == true)
-check("sandbox-options.txt has the 5 options", defaults.SipAmount and defaults.GulpAmount and defaults.ChugMax
-    and defaults.DrinkRate and defaults.MinDrinkTime)
-local function menuText(sandboxVars)
-    local m = drinkMenu(5000, sandboxVars)
-    local t = {}
-    for i = 1, m.numOptions - 1 do t[i] = tostring(m.options[i].param1) .. tip(m.options[i]) end
-    return table.concat(t, ";")
-end
-check("menu fallbacks match sandbox-options.txt defaults", menuText({}) == menuText(defaults))
+local sandboxCount = 0
+for _ in pairs(defaults) do sandboxCount = sandboxCount + 1 end
+check("sandbox-options.txt has only the 2 drinking-time options",
+    sandboxCount == 2 and defaults.DrinkRate and defaults.MinDrinkTime)
+check("the amounts are no longer sandbox options (translations gone)", not translations["Sandbox_SipGulpChug_SipAmount"]
+    and not translations["Sandbox_SipGulpChug_GulpAmount"] and not translations["Sandbox_SipGulpChug_ChugMax"])
 SandboxVars = {}
-local fallback = ISDrinkFluidAction:new(player, container(5000), 1).maxTime
+fallback = ISDrinkFluidAction:new(player, container(5000), 1).maxTime
 SandboxVars = { SipGulpChug = defaults }
 check("duration fallbacks match sandbox-options.txt defaults",
     ISDrinkFluidAction:new(player, container(5000), 1).maxTime == fallback
