@@ -5,11 +5,11 @@
     Sip, Gulp, Chug
     Replaces the vanilla Drink submenu (All / 1/2 / 1/4) with fixed-volume options:
       Chug - drink everything, up to the Chug limit (default 1000 ml)
-      Gulp - drink up to the Gulp limit (default 200 ml, the smallest amount auto-drink takes)
-      Sip  - drink up to the Sip limit (default 50 ml)
+      Gulp - drink a fixed amount (default 200 ml, the smallest amount auto-drink takes)
+      Sip  - drink a fixed amount (default 50 ml)
       Taste - always listed last: 10 ml over a long drink (3 drinking loops), for roleplay.
               Its action, SipGulpChugTasteAction, is in shared so a server agrees on the time.
-    Limits are per-player mod options (SipGulpChugOptions.lua). Each tooltip shows the millilitres
+    Amounts are per-player mod options (SipGulpChugOptions.lua). Each tooltip shows the millilitres
     drunk, with "(all of it)" when the option empties the container.
 
     The vanilla menu builder still decides whether drinking is allowed at all (sealed,
@@ -64,8 +64,8 @@ end
 
 function SipGulpChug.buildSubMenu(subMenu, fluidContainer, playerObj, openingRecipe, item)
     local amountMl = toMl(fluidContainer:getFluidContainer():getAmount())
-    local limits = SipGulpChug.limits()
-    local sipMl, gulpMl, chugMax = limits.sipMax, limits.gulpMax, limits.chugMax
+    local amounts = SipGulpChug.amounts()
+    local sipMl, gulpMl, chugMax = amounts.sip, amounts.gulp, amounts.chugMax
 
     subMenu:clear()
 

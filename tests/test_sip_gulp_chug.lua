@@ -265,9 +265,9 @@ check("a trace (0.2 ml) rounds to 0: every option drinks it all",
     menu.options[1].param1 == 1 and menu.options[2].param1 == 1)
 
 -- Mod options ---------------------------------------------------------------
-check("options: three sliders registered", controls.SipMax ~= nil and controls.GulpMax ~= nil
+check("options: three sliders registered", controls.SipAmount ~= nil and controls.GulpAmount ~= nil
     and controls.ChugMax ~= nil)
-check("options: slider defaults 50, 200, 1000", controls.SipMax.default == 50 and controls.GulpMax.default == 200
+check("options: slider defaults 50, 200, 1000", controls.SipAmount.default == 50 and controls.GulpAmount.default == 200
     and controls.ChugMax.default == 1000)
 local slidersOk = true
 for _, c in pairs(controls) do
@@ -278,21 +278,21 @@ check("options: saved values reloaded at game start", modOptionsLoads == 0 and h
 handlers.OnGameStart()
 check("options: OnGameStart reads ModOptions.ini", modOptionsLoads == 1)
 
--- Player limits.
-menu = drinkMenu(1000, { SipMax = 100, GulpMax = 300, ChugMax = 500 })
+-- Player amounts.
+menu = drinkMenu(1000, { SipAmount = 100, GulpAmount = 300, ChugMax = 500 })
 check("custom: Chug 500 of 1000", near(menu.options[1].param1, 0.5))
 check("custom: Gulp 300", near(menu.options[2].param1, 0.3))
 check("custom: Sip 100", near(menu.options[3].param1, 0.1))
-menu = drinkMenu(1000, { GulpMax = 200, ChugMax = 100 })
+menu = drinkMenu(1000, { GulpAmount = 200, ChugMax = 100 })
 check("Gulp over the Chug limit is hidden", names(menu) ==
     "ContextMenu_SipGulpChug_Chug,ContextMenu_SipGulpChug_Sip,ContextMenu_SipGulpChug_Taste")
-menu = drinkMenu(1000, { SipMax = 300 })
+menu = drinkMenu(1000, { SipAmount = 300 })
 check("Sip over Gulp is hidden", names(menu) ==
     "ContextMenu_SipGulpChug_Chug,ContextMenu_SipGulpChug_Gulp,ContextMenu_SipGulpChug_Taste")
-menu = drinkMenu(1000, { SipMax = 0, GulpMax = -5, ChugMax = "x" })
+menu = drinkMenu(1000, { SipAmount = 0, GulpAmount = -5, ChugMax = "x" })
 check("bad amounts fall back to the defaults", tip(menu.options[1]) == "Tooltip_SipGulpChug_DrinksAll|1000"
     and tip(menu.options[2]) == "Tooltip_SipGulpChug_Drinks|200" and tip(menu.options[3]) == "Tooltip_SipGulpChug_Drinks|50")
-menu = drinkMenu(1000, { SipMax = 75.7 })
+menu = drinkMenu(1000, { SipAmount = 75.7 })
 check("fractional amounts are rounded (75.7 -> 76)", tip(menu.options[3]) == "Tooltip_SipGulpChug_Drinks|76")
 
 -- What vanilla decided is kept.
@@ -335,13 +335,13 @@ vanillaMenu.failDrink = false
 check("onTaste passes an error on", not ok and tostring(err):find("vanilla broke") ~= nil)
 check("onTaste restores ISDrinkFluidAction.new after an error", ISDrinkFluidAction.new == drinkNew)
 
--- Without PZAPI.ModOptions the limits are the defaults.
-local savedPZAPI, savedAmounts = PZAPI, SipGulpChug.limits
+-- Without PZAPI.ModOptions the amounts are the defaults.
+local savedPZAPI, savedAmounts = PZAPI, SipGulpChug.amounts
 PZAPI = nil
 dofile(root .. "/client/SipGulpChugOptions.lua")
-local fallback = SipGulpChug.limits()
-check("without PZAPI: limits are the defaults", fallback.sipMax == 50 and fallback.gulpMax == 200 and fallback.chugMax == 1000)
-PZAPI, SipGulpChug.limits = savedPZAPI, savedAmounts
+local fallback = SipGulpChug.amounts()
+check("without PZAPI: amounts are the defaults", fallback.sip == 50 and fallback.gulp == 200 and fallback.chugMax == 1000)
+PZAPI, SipGulpChug.amounts = savedPZAPI, savedAmounts
 
 -- Mod files -----------------------------------------------------------------
 local function readFile(path)

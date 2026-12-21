@@ -5,8 +5,8 @@ Project Zomboid (Build 42) mod. Replaces the vanilla **Drink → All / 1/2 / 1/4
 | Option | Drinks | Shown when |
 |---|---|---|
 | Chug | Everything in the container, up to the Chug limit (default 1000 ml) | Always |
-| Gulp | Up to the Gulp limit (default 200 ml) | Gulp would drink less than Chug |
-| Sip  | Up to the Sip limit (default 50 ml)   | Sip would drink less than Gulp (or Chug, if Gulp is hidden) |
+| Gulp | The Gulp amount (default 200 ml) | Gulp would drink less than Chug |
+| Sip  | The Sip amount (default 50 ml)   | Sip would drink less than Gulp (or Chug, if Gulp is hidden) |
 | Taste | 10 ml, taking 3 drinking loops (about 14.5 s) | Always, last |
 
 Gulp and Sip are hidden when they would drink the same as the option above them.
@@ -30,16 +30,14 @@ is 0.1 × 2 L = **200 ml**.
 
 ## Mod options (Options → Mods, per player)
 
-- **Sip limit (ml)** (`SipMax`): default 50.
-- **Gulp limit (ml)** (`GulpMax`): default 200.
-- **Chug limit (ml)** (`ChugMax`): default 1000.
+- **Sip amount (ml)**: default 50.
+- **Gulp amount (ml)**: default 200.
+- **Chug limit (ml)**: default 1000.
 
-Each is the most that option drinks: it drinks that much, or the whole container if it holds less.
-
-Sliders from 10 to 3000 ml, in steps of 10. Keep the Sip limit below the Gulp limit below the Chug limit: a Gulp or Sip that drinks no less than
+Sliders from 10 to 3000 ml, in steps of 10. Keep Sip below Gulp below the Chug limit: a Gulp or Sip that drinks no less than
 the option above it is hidden.
 
-The limits are saved on each player's machine (`ModOptions.ini`), so in multiplayer each player chooses for themselves, and
+The amounts are saved on each player's machine (`ModOptions.ini`), so in multiplayer each player chooses for themselves, and
 the server needs no change. They can be per player because the server drinks the fraction the client sends. The drinking
 time can't: the server works out each drink's duration itself and can't read a client's options, so it stays a sandbox
 option (see [Drinking time](#drinking-time)).
