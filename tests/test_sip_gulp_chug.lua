@@ -39,7 +39,7 @@ end })
 
 -- PZAPI.ModOptions: each control keeps its value; the screen's texts are recorded so they can be checked.
 -- page lists what the options page shows, in order.
-local controls, optionTexts, modOptionsLoads, page, resetButton = {}, {}, 0, {}, nil
+local controls, optionTexts, modOptionsLoads, page, resetButton = {}, {}, 0, {}, {}
 PZAPI = { ModOptions = {
     create = function(_, id, name)
         optionTexts[#optionTexts + 1] = name
@@ -416,10 +416,10 @@ check("sandbox-options.txt has only the 2 drinking-time options",
 check("the amounts are no longer sandbox options (translations gone)", not translations["Sandbox_SipGulpChug_SipAmount"]
     and not translations["Sandbox_SipGulpChug_GulpAmount"] and not translations["Sandbox_SipGulpChug_ChugMax"])
 SandboxVars = {}
-fallback = ISDrinkFluidAction:new(player, container(5000), 1).maxTime
+local fallbackTime = ISDrinkFluidAction:new(player, container(5000), 1).maxTime
 SandboxVars = { SipGulpChug = defaults }
 check("duration fallbacks match sandbox-options.txt defaults",
-    ISDrinkFluidAction:new(player, container(5000), 1).maxTime == fallback
+    ISDrinkFluidAction:new(player, container(5000), 1).maxTime == fallbackTime
     and ISDrinkFluidAction:new(player, container(1), 1).maxTime == 96)
 
 print(string.format("%d/%d passed", count - fails, count))
