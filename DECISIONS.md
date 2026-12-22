@@ -25,7 +25,7 @@ text, so an emoji or added word would break links to the entry.
 ### Fixed amounts instead of fractions
 
 - **Date:** 2026-12-05
-- **Decision:** Chug, Gulp and Sip replace the All, 1/2 and 1/4 drink options, and each drinks a fixed amount in
+- **Decision:** Chug, Gulp, and Sip replace the All, 1/2, and 1/4 drink options, and each drinks a fixed amount in
   millilitres.
 - **Reason:** Allows players to consume consistent amounts so the amount left in the container doesn't affect the
   drink amounts.
@@ -143,13 +143,13 @@ text, so an emoji or added word would break links to the entry.
   server); text entry for the amounts (offered by Claude).
 - **By:** Claude, accepted by Fungusfriend
 
-### ~~The amount options are named SipMax, GulpMax and ChugMax~~
+### ~~The amount options are named SipMax, GulpMax, and ChugMax~~
 
 - **Status:** ❌ Superseded 2026-12-20 by
   [The Sip and Gulp options are named SipAmount and GulpAmount](#the-sip-and-gulp-options-are-named-sipamount-and-gulpamount).
 - **Date:** 2026-12-20
-- **Decision:** The per-player options are `SipMax`, `GulpMax` and `ChugMax`, shown as "Sip limit (ml)", "Gulp limit
-  (ml)" and "Chug limit (ml)", instead of `SipAmount` and `GulpAmount` ("Sip amount", "Gulp amount") beside `ChugMax`.
+- **Decision:** The per-player options are `SipMax`, `GulpMax`, and `ChugMax`, shown as "Sip limit (ml)", "Gulp limit
+  (ml)", and "Chug limit (ml)", instead of `SipAmount` and `GulpAmount` ("Sip amount", "Gulp amount") beside `ChugMax`.
 - **Reason:** Each sets the most its option drinks, so ending every name in Max is consistent and more specific.
 - **Rejected:** `SipAmount` and `GulpAmount`.
 - **By:** Fungusfriend
@@ -157,10 +157,20 @@ text, so an emoji or added word would break links to the entry.
 ### The Sip and Gulp options are named SipAmount and GulpAmount
 
 - **Date:** 2026-12-20
-- **Decision:** The per-player options are `SipAmount`, `GulpAmount` and `ChugMax`, shown as "Sip amount (ml)",
-  "Gulp amount (ml)" and "Chug limit (ml)".
+- **Decision:** The per-player options are `SipAmount`, `GulpAmount`, and `ChugMax`, shown as "Sip amount (ml)",
+  "Gulp amount (ml)", and "Chug limit (ml)".
 - **Reason:** Only Chug is a maximum: it drinks its limit or what's left, whichever is less. Sip and Gulp always drink
   exactly their setting, and are hidden when the option above them would drink as much, so "Amount" describes them
   and "Max" would suggest they shrink to fit the container.
 - **Rejected:** `SipMax` and `GulpMax`, for names consistent with `ChugMax`.
 - **By:** Claude, accepted by Fungusfriend
+
+### Mod options: visible help text for the sliders, and one reset button
+
+- **Date:** 2026-12-22
+- **Decision:** Each slider's help is always-visible text below it (`addDescription`) instead of a tooltip. One "Reset
+  to defaults" button sets all of the mod's options back to their defaults on the page; the player still has to apply.
+- **Reason:** The game never shows a slider's tooltip (a vanilla bug, seen in build 27379912), so players couldn't see
+  the help.
+- **Rejected:** None recorded.
+- **By:** Fungusfriend

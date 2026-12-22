@@ -38,18 +38,29 @@ Events = setmetatable({}, { __index = function(t, name)
 end })
 
 -- PZAPI.ModOptions: each control keeps its value; the screen's texts are recorded so they can be checked.
-local controls, optionTexts, modOptionsLoads = {}, {}, 0
+-- page lists what the options page shows, in order.
+local controls, optionTexts, modOptionsLoads, page, resetButton = {}, {}, 0, {}, nil
 PZAPI = { ModOptions = {
     create = function(_, id, name)
         optionTexts[#optionTexts + 1] = name
         local o = { id = id }
         function o:addSlider(cid, label, min, max, step, default, tooltip)
             optionTexts[#optionTexts + 1] = label
-            optionTexts[#optionTexts + 1] = tooltip
-            local c = { value = default, min = min, max = max, step = step, default = default }
+            page[#page + 1] = cid
+            local c = { value = default, min = min, max = max, step = step, default = default, tooltip = tooltip }
             function c:getValue() return self.value end
             controls[cid] = c
             return c
+        end
+        function o:addDescription(text)
+            optionTexts[#optionTexts + 1] = text
+            page[#page + 1] = text
+        end
+        function o:addButton(cid, label, tooltip, onclick)
+            optionTexts[#optionTexts + 1] = label
+            optionTexts[#optionTexts + 1] = tooltip
+            page[#page + 1] = cid
+            resetButton = { onclick = onclick }
         end
         return o
     end,
@@ -277,6 +288,30 @@ check("options: sliders run 10 to 3000 ml in steps of 10, defaults on a step", s
 check("options: saved values reloaded at game start", modOptionsLoads == 0 and handlers.OnGameStart ~= nil)
 handlers.OnGameStart()
 check("options: OnGameStart reads ModOptions.ini", modOptionsLoads == 1)
+check("options page: help under each slider, then the reset button", table.concat(page, ",") ==
+    "SipAmount,UI_SipGulpChug_SipAmount_help,GulpAmount,UI_SipGulpChug_GulpAmount_help,"
+    .. "ChugMax,UI_SipGulpChug_ChugMax_help,ResetDefaults")
+check("sliders: no tooltip, which the game never shows", controls.SipAmount.tooltip == nil
+    and controls.GulpAmount.tooltip == nil and controls.ChugMax.tooltip == nil)
+
+-- Reset to defaults. The page's sliders (option.element) as ISSliderPanel: moving one without its ignore flag tells
+-- the page something changed, which updates its number and turns Apply on.
+check("reset with the page not built: no error", pcall(resetButton.onclick, nil, {}))
+local pageChanges = 0
+for _, c in pairs(controls) do
+    c.value = 770
+    c.element = { currentValue = 770, setCurrentValue = function(self, v, ignoreOnChange)
+        self.currentValue = v
+        if not ignoreOnChange then pageChanges = pageChanges + 1 end
+    end }
+end
+resetButton.onclick(nil, {}) -- ISButton calls onclick(target, button, ...); the mod sets no target
+check("reset: every slider back to its default", controls.SipAmount.element.currentValue == 50
+    and controls.GulpAmount.element.currentValue == 200 and controls.ChugMax.element.currentValue == 1000)
+check("reset: the page is told about each slider, so Apply turns on", pageChanges == 3)
+check("reset: saved values unchanged until applied", controls.SipAmount.value == 770
+    and controls.GulpAmount.value == 770 and controls.ChugMax.value == 770)
+for _, c in pairs(controls) do c.value, c.element = c.default, nil end
 
 -- Player amounts.
 menu = drinkMenu(1000, { SipAmount = 100, GulpAmount = 300, ChugMax = 500 })
@@ -359,10 +394,10 @@ for _, file in ipairs({ "ContextMenu", "Sandbox", "Tooltip", "UI" }) do
     for key in (text or ""):gmatch('"([^"]+)"%s*:') do translations[key] = true end
 end
 local missing = {}
+for _, key in ipairs(optionTexts) do usedKeys[key] = true end
 for key in pairs(usedKeys) do
     if key:find("SipGulpChug", 1, true) and not translations[key] then missing[#missing + 1] = key end
 end
-for _, key in ipairs(optionTexts) do usedKeys[key] = true end
 check("every text the menu and options used is translated (missing: " .. table.concat(missing, ", ") .. ")", #missing == 0)
 
 -- sandbox-options.txt: each option translated, and its default is what the Lua falls back to.

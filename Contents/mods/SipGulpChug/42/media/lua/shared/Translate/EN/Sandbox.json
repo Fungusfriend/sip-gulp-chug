@@ -1,7 +1,7 @@
 {
     "Sandbox_SipGulpChug": "Sip, Gulp, Chug",
     "Sandbox_SipGulpChug_DrinkRate": "Drinking speed (ml per second)",
-    "Sandbox_SipGulpChug_DrinkRate_tooltip": "How fast characters drink. The drinking time scales with the amount. The default, 100 ml/s, roughly matches how long vanilla takes to finish a pop can. Slowdowns from moodles, pain and traits still apply.",
+    "Sandbox_SipGulpChug_DrinkRate_tooltip": "How fast characters drink. The drinking time scales with the amount. The default, 100 ml/s, roughly matches how long vanilla takes to finish a pop can. Slowdowns from moodles, pain, and traits still apply.",
     "Sandbox_SipGulpChug_MinDrinkTime": "Minimum drinking time (seconds)",
     "Sandbox_SipGulpChug_MinDrinkTime_tooltip": "The shortest any drink takes, however small, so the drinking animation has time to play."
 }

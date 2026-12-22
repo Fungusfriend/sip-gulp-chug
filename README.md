@@ -33,9 +33,12 @@ is 0.1 × 2 L = **200 ml**.
 - **Sip amount (ml)**: default 50.
 - **Gulp amount (ml)**: default 200.
 - **Chug limit (ml)**: default 1000.
+- **Reset to defaults**: a button that sets all of the options above back to their defaults on the page. Press Apply to
+  save them.
 
 Sliders from 10 to 3000 ml, in steps of 10. Keep Sip below Gulp below the Chug limit: a Gulp or Sip that drinks no less than
-the option above it is hidden.
+the option above it is hidden. The help for each slider is a line of text below it, because the game never shows a slider's
+tooltip.
 
 The amounts are saved on each player's machine (`ModOptions.ini`), so in multiplayer each player chooses for themselves, and
 the server needs no change. They can be per player because the server drinks the fraction the client sends. The drinking
@@ -69,7 +72,7 @@ Steam Workshop layout: `Contents/mods/SipGulpChug/{common,42}`. To install by ha
 Vanilla drinks take a fixed time whatever the amount (water: 460 ticks, about 9.6 s; pop can: 160 ticks, about 3.3 s).
 `media/lua/shared/SipGulpChug_DrinkDuration.lua` wraps `ISDrinkFluidAction:new` so the time is
 `max(MinDrinkTime, ml / DrinkRate)` seconds, converted at 48 ticks per second (each frame adds `60 / fps × 0.8` ticks at
-normal game speed). Slowdowns from moodles, pain and traits are still applied afterwards by `ISBaseTimedAction:create()`. This file is
+normal game speed). Slowdowns from moodles, pain, and traits are still applied afterwards by `ISBaseTimedAction:create()`. This file is
 shared, so client and server agree in multiplayer. It applies to every drink that goes through `ISDrinkFluidAction`.
 
 Sandbox options (page "Sip, Gulp, Chug"):
@@ -77,7 +80,7 @@ Sandbox options (page "Sip, Gulp, Chug"):
 - `SipGulpChug.DrinkRate`: default 100 ml/s (about vanilla's pop-can pace)
 - `SipGulpChug.MinDrinkTime`: default 2 s
 
-With the defaults, Sip (50 ml) takes 2 s, Gulp (200 ml) takes 2 s and a full 1000 ml Chug takes 10 s.
+With the defaults, Sip (50 ml) takes 2 s, Gulp (200 ml) takes 2 s, and a full 1000 ml Chug takes 10 s.
 
 ## Versions
 
@@ -92,7 +95,7 @@ LuaJIT). They check the menu, the drinking time, Taste, the options, and the ver
 
 ## Contributing
 
-Bug reports, fixes and translations are welcome: see the shared
+Bug reports, fixes, and translations are welcome: see the shared
 [contributing guide](https://github.com/Fungusfriend/.github/blob/main/CONTRIBUTING.md).
 
 ## License

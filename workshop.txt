@@ -1,7 +1,7 @@
 version=1
 id=3860099673
 title=Sip, Gulp, Chug
-description=Replaces the All / 1/2 / 1/4 drink options with Chug, Gulp and Sip, which drink fixed amounts in milliliters. Also adds a Taste option for roleplay, which drinks a token amount while playing a long drinking animation.
+description=Replaces the All / 1/2 / 1/4 drink options with Chug, Gulp, and Sip, which drink fixed amounts in milliliters. Also adds a Taste option for roleplay, which drinks a token amount while playing a long drinking animation.
 description=
 description=[h2]Features[/h2]
 description=[list]
@@ -23,6 +23,7 @@ description=[list]
 description=[*][b]Sip amount (ml)[/b]: default 50.
 description=[*][b]Gulp amount (ml)[/b]: default 200.
 description=[*][b]Chug limit (ml)[/b]: default 1000. Chug drinks the whole container, or this much if it holds more.
+description=[*][b]Reset to defaults[/b]: a button that sets all of these back to their defaults.
 description=[/list]
 description=
 description=Sandbox options, set by the server or host:
