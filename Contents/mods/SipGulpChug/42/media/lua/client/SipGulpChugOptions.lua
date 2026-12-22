@@ -9,6 +9,9 @@
     an amount into the fraction ISDrinkFluidAction takes, and a multiplayer server uses that
     fraction as sent. Drinking time stays a sandbox option (SipGulpChug_DrinkDuration.lua),
     since the server works out the duration itself and can't read these.
+
+    Reset to defaults puts all three back to their defaults on the page; like any other change
+    there, it is only kept once the player applies it.
 ]]
 
 SipGulpChug = SipGulpChug or {}
@@ -19,13 +22,26 @@ local MIN_ML, MAX_ML, STEP_ML = 10, 3000, 10
 
 local sliders = {}
 
+-- The Reset to defaults button. It moves the page's sliders, not the saved values, so the page's Apply saves the
+-- defaults and Cancel drops them. Moving a slider also updates its number and turns Apply on. Sliders only exist
+-- (option.element) while the page is built.
+local function resetToDefaults()
+    for id, slider in pairs(sliders) do
+        if slider.element then slider.element:setCurrentValue(DEFAULTS[id]) end
+    end
+end
+
 -- PZAPI.ModOptions is Build 42's own options API; without it, the amounts are the defaults.
+-- The options page never shows a slider's tooltip (a vanilla bug), so each slider's help is a description line below
+-- it.
 if PZAPI and PZAPI.ModOptions then
     local options = PZAPI.ModOptions:create(OPTIONS_ID, "UI_SipGulpChug_Options")
     for _, id in ipairs({ "SipAmount", "GulpAmount", "ChugMax" }) do
-        sliders[id] = options:addSlider(id, "UI_SipGulpChug_" .. id, MIN_ML, MAX_ML, STEP_ML, DEFAULTS[id],
-            "UI_SipGulpChug_" .. id .. "_tooltip")
+        sliders[id] = options:addSlider(id, "UI_SipGulpChug_" .. id, MIN_ML, MAX_ML, STEP_ML, DEFAULTS[id])
+        options:addDescription("UI_SipGulpChug_" .. id .. "_help")
     end
+    options:addButton("ResetDefaults", "UI_SipGulpChug_ResetDefaults", "UI_SipGulpChug_ResetDefaults_tooltip",
+        resetToDefaults)
 
     -- The game reads ModOptions.ini when it builds its Options screen. Read it again once every
     -- mod has registered its options, so saved values apply before that screen is opened.
