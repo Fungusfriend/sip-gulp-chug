@@ -43,7 +43,6 @@ description=
 description=[h2]Known issues and limitations[/h2]
 description=[list]
 description=[*]No known bugs.
-description=[*]Not yet tested with several players at once or over a laggy connection.
 description=[/list]
 description=
 description=[h2]Credits[/h2]
