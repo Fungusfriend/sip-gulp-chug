@@ -20,6 +20,14 @@ How versions work:
 The full rules and release steps are in pz-tools'
 [PZ-NOTES.md](https://github.com/Fungusfriend/pz-tools/blob/main/docs/PZ-NOTES.md#house-rules-fungusfriend).
 
+## 2.1.2 (December 24, 2026)
+
+v2.1.2 - Each player now chooses their own drink amounts.
+
+- The Sip amount, Gulp amount, and Chug limit moved from the sandbox options to Options > Mods, where each player sets their own.
+- Server admins and hosts: the old sandbox values for these three are no longer used and are removed from the server's settings. Players start with the defaults: 50, 200, and 1000 ml. Drinking speed and minimum drinking time are still sandbox options.
+- The new options page has a short help text and a Reset to defaults button.
+
 ## 1.0.0 (December 20, 2026)
 
 v1.0.0 - First release.
