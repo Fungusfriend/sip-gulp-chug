@@ -194,3 +194,13 @@ text, so an emoji or added word would break links to the entry.
 - **Reason:** Text between the sliders took up a lot of vertical space.
 - **Rejected:** A help text below each slider; the one help text above the sliders (tried first).
 - **By:** Fungusfriend
+
+### Workshop page: no note about untested lag
+
+- **Date:** 2026-12-24
+- **Decision:** "Not yet tested with several players at once or over a laggy connection" is removed from the known
+  issues and limitations.
+- **Reason:** It only says whether the mod holds up against lag, an outside influence. Handling lag is up to the base
+  game's code; the mod doesn't specifically guard against it.
+- **Rejected:** Narrowing the note to several players and a constantly slow connection (suggested by Claude).
+- **By:** Fungusfriend

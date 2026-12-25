@@ -34,20 +34,20 @@ works, but it makes the character drunk, and moodle slowdowns change drink times
 |---|---|---|
 | 1 | **No errors.** Joining shows no Lua errors in either console. Search for `SipGulpChug`, `ERROR`, and `tried to call nil`. After an update from 1.0.0, the server drops the removed options (`SipAmount`, `GulpAmount`, and `ChugMax`) from `servertest_SandboxVars.lua` without logging anything. | 2026-12-22 |
 | 2 | **Sandbox page.** The Sandbox Options page, viewed from the client in admin, shows the two drinking-time values set on the server, and no amount options. | 2026-12-22 |
-| 3 | **Mod options.** Options → Mods → Sip, Gulp, Chug shows three sliders: Sip amount 50, Gulp amount 200, Chug limit 1000, then one help text, then Reset to defaults. The help text wraps and overlaps nothing. Set Sip to 30 and apply: Sip's tooltip shows 30 ml without restarting. Restart the game and rejoin: the slider and the tooltip still say 30. Change all three sliders and apply, then press Reset to defaults: every slider and its number goes back to its default and Apply turns on. Leave without applying: the changed values are still there. Reset again and apply: the defaults are kept after a game restart. Set Sip back to 30 for the cases below. | |
-| 4 | **Duration.** With rate 50 ml/s, a 200 ml Gulp should take about 4 s, but MinDrinkTime is 5, so it takes 5 s. Time it. It must last the whole time and finish normally, not end early, rubber-band, or restart. An action that ends early means the server is using the vanilla duration instead of the shared file. | 2026-12-15 |
-| 5 | **Long drink.** Chug 1000 ml: about 20 s at 50 ml/s. The progress bar runs to the end without being interrupted. | 2026-12-15 |
-| 6 | **Amount.** After each drink, relog. The container's remaining ml matches the amount drunk, and Thirst dropped to match. | 2026-12-15 |
-| 7 | **Cancel mid-drink.** Press Esc halfway through a Chug. Relog: the container lost only part of the drink, matching the client's view before the relog. | 2026-12-15 |
-| 8 | **Taste.** Listed last; its tooltip reads `Drinks 10 ml.` and `A slow, savoring drink.` It takes about 14.5 s whatever DrinkRate and MinDrinkTime say, and finishes normally. Relog: the container is 10 ml lower. | 2026-12-15 |
-| 9 | **"(all of it)".** Drink the container down to about 150 ml. Chug's tooltip reads `Drinks 150 ml (all of it).` (Gulp is hidden: it would drink no less than Chug). Chug empties it. Relog: still empty. | 2026-12-15 |
-| 10 | **Lag.** Optional. Repeat the Duration case with a second client connected, or over a slower link. It must not desync. | |
+| 3 | **Mod options.** Options → Mods → Sip, Gulp, Chug shows three sliders: Sip amount 50, Gulp amount 200, Chug limit 1000, then one help text, then Reset to defaults. The help text wraps and overlaps nothing. Set Sip to 30 and apply: Sip's tooltip shows 30 ml without restarting. Restart the game and rejoin: the slider and the tooltip still say 30. Change all three sliders and apply, then press Reset to defaults: every slider and its number goes back to its default and Apply turns on. Leave without applying: the changed values are still there. Reset again and apply: the defaults are kept after a game restart. Set Sip back to 30 for the cases below. | 2026-12-24 |
+| 4 | **Duration.** With rate 50 ml/s, a 200 ml Gulp should take about 4 s, but MinDrinkTime is 5, so it takes 5 s. Time it. It must last the whole time and finish normally, not end early, rubber-band, or restart. An action that ends early means the server is using the vanilla duration instead of the shared file. | 2026-12-24 |
+| 5 | **Long drink.** Chug 1000 ml: about 20 s at 50 ml/s. The progress bar runs to the end without being interrupted. | 2026-12-24 |
+| 6 | **Amount.** After each drink, relog. The container's remaining ml matches the amount drunk, and Thirst dropped to match. | 2026-12-24 |
+| 7 | **Cancel mid-drink.** Press Esc halfway through a Chug. Relog: the container lost only part of the drink, matching the client's view before the relog. | 2026-12-24 |
+| 8 | **Taste.** Listed last; its tooltip reads `Drinks 10 ml.` and `A slow, savoring drink.` It takes about 14.5 s whatever DrinkRate and MinDrinkTime say, and finishes normally. Relog: the container is 10 ml lower. | 2026-12-24 |
+| 9 | **"(all of it)".** Drink the container down to about 150 ml. Chug's tooltip reads `Drinks 150 ml (all of it).` (Gulp is hidden: it would drink no less than Chug). Chug empties it. Relog: still empty. | 2026-12-24 |
+| 10 | **Lag.** Optional. Repeat the Duration case with a second client connected, or over a slower link. It must not desync. | 2026-12-24 |
 
 ### Both mods together
 
 | # | Case | Last run |
 |---|---|---|
-| 11 | **Both menus.** Canned milk shows snack-dine-gorge's Chug / Gulp / Sip (drinkable food) and a water bottle shows sip-gulp-chug's. Neither menu shows duplicate or vanilla options. | 2026-12-15 |
+| 11 | **Both menus.** Canned milk shows snack-dine-gorge's Chug / Gulp / Sip (drinkable food) and a water bottle shows sip-gulp-chug's. Neither menu shows duplicate or vanilla options. | 2026-12-24 |
 
 ## Results
 
@@ -55,6 +55,7 @@ works, but it makes the character drunk, and moodle slowdowns change drink times
 |---|---|---|---|---|
 | 26486631 (game), 26486687 (server) | Dedicated | 2026-12-06 | Pass | Run together with snack-dine-gorge. Optional Lag case not run. |
 | 27379912 (game), 27379959 (server) | Dedicated | 2026-12-15 | Pass | Run together with snack-dine-gorge. Optional Lag case not run. |
+| 27379912 (game), 27379959 (server) | Dedicated | 2026-12-24 | Pass | Full run after the amounts became mod options: cases 1 and 2 on 2026-12-22 with 2.1.0, the rest on 2026-12-24 with 2.1.2. Run together with snack-dine-gorge. Lag case: client frozen for 2 s during a 200 ml Gulp, instead of a steady slow link; it drank 200 ml, and the amount matched after a relog. |
 
 ## If something fails
 
