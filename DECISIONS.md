@@ -174,3 +174,12 @@ text, so an emoji or added word would break links to the entry.
   the help.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
+
+### Workshop page: companion link says "Workshop page"
+
+- **Date:** 2026-12-24
+- **Decision:** The companion line names Snack, Dine, Gorge as plain text, followed by a link with the text "Workshop page".
+- **Reason:** On snack-dine-gorge's Workshop page, Steam showed the full URL instead of the name when "Sip, Gulp, Chug"
+  was the text of a link to a Steam page. "Snack, Dine, Gorge" has the same pattern, so it would probably fail too.
+- **Rejected:** The name without its commas as the link text (gets the mod's name wrong).
+- **By:** Fungusfriend (wording suggested by Claude)

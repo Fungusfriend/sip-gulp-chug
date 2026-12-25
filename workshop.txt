@@ -37,7 +37,7 @@ description=[list]
 description=[*]Build 42.
 description=[*]Safe to add to an existing save. It saves nothing on items or characters, so removing it just brings back vanilla's menu and drinking times.
 description=[*]Replaces vanilla's Drink submenu for fluid containers and changes the drinking time of every drink from a fluid container. Mods that change the same things may conflict.
-description=[*]Companion to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862616875]Snack, Dine, Gorge[/url], which does the same for eating. Each works with or without the other.
+description=[*]Companion to Snack, Dine, Gorge ([url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862616875]Workshop page[/url]), which does the same for eating. Each works with or without the other.
 description=[/list]
 description=
 description=[h2]Known issues and limitations[/h2]
