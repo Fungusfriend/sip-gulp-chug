@@ -165,8 +165,10 @@ text, so an emoji or added word would break links to the entry.
 - **Rejected:** `SipMax` and `GulpMax`, for names consistent with `ChugMax`.
 - **By:** Claude, accepted by Fungusfriend
 
-### Mod options: visible help text for the sliders, and one reset button
+### ~~Mod options: visible help text for the sliders, and one reset button~~
 
+- **Status:** ❌ Superseded 2026-12-24 by
+  [Mod options: one help text below the sliders](#mod-options-one-help-text-below-the-sliders).
 - **Date:** 2026-12-22
 - **Decision:** Each slider's help is always-visible text below it (`addDescription`) instead of a tooltip. One "Reset
   to defaults" button sets all of the mod's options back to their defaults on the page; the player still has to apply.
@@ -183,3 +185,12 @@ text, so an emoji or added word would break links to the entry.
   was the text of a link to a Steam page. "Snack, Dine, Gorge" has the same pattern, so it would probably fail too.
 - **Rejected:** The name without its commas as the link text (gets the mod's name wrong).
 - **By:** Fungusfriend (wording suggested by Claude)
+
+### Mod options: one help text below the sliders
+
+- **Date:** 2026-12-24
+- **Decision:** One always-visible help text below the three sliders (`addDescription`) explains them all, instead of
+  one below each slider. The "Reset to defaults" button stays as it was.
+- **Reason:** Text between the sliders took up a lot of vertical space.
+- **Rejected:** A help text below each slider; the one help text above the sliders (tried first).
+- **By:** Fungusfriend

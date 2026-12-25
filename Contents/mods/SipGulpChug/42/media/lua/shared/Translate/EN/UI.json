@@ -1,11 +1,9 @@
 {
     "UI_SipGulpChug_Options": "Sip, Gulp, Chug",
+    "UI_SipGulpChug_Help": "Sip, Gulp, and Chug drink up to these amounts. Keep Sip less than Gulp and Gulp less than Chug; out-of-order options won't be listed.",
     "UI_SipGulpChug_SipAmount": "Sip amount (ml)",
-    "UI_SipGulpChug_SipAmount_help": "How much a Sip drinks. Keep it below Gulp: a Sip that drinks no less than Gulp is not listed.",
     "UI_SipGulpChug_GulpAmount": "Gulp amount (ml)",
-    "UI_SipGulpChug_GulpAmount_help": "How much a Gulp drinks. The default, 200 ml, is the smallest amount auto-drink takes. Keep it below the Chug limit: a Gulp that drinks no less than Chug is not listed.",
     "UI_SipGulpChug_ChugMax": "Chug limit (ml)",
-    "UI_SipGulpChug_ChugMax_help": "The most a Chug drinks. Chug drinks the whole container, or this much if it holds more.",
     "UI_SipGulpChug_ResetDefaults": "Reset to defaults",
     "UI_SipGulpChug_ResetDefaults_tooltip": "Sets all of this mod's options above back to their defaults. Apply to save them."
 }

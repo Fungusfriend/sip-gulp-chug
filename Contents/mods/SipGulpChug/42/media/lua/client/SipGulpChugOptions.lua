@@ -32,14 +32,14 @@ local function resetToDefaults()
 end
 
 -- PZAPI.ModOptions is Build 42's own options API; without it, the amounts are the defaults.
--- The options page never shows a slider's tooltip (a vanilla bug), so each slider's help is a description line below
--- it.
+-- The options page never shows a slider's tooltip (a vanilla bug), so the help is a description below the sliders: one
+-- for all three, to keep the page short.
 if PZAPI and PZAPI.ModOptions then
     local options = PZAPI.ModOptions:create(OPTIONS_ID, "UI_SipGulpChug_Options")
     for _, id in ipairs({ "SipAmount", "GulpAmount", "ChugMax" }) do
         sliders[id] = options:addSlider(id, "UI_SipGulpChug_" .. id, MIN_ML, MAX_ML, STEP_ML, DEFAULTS[id])
-        options:addDescription("UI_SipGulpChug_" .. id .. "_help")
     end
+    options:addDescription("UI_SipGulpChug_Help")
     options:addButton("ResetDefaults", "UI_SipGulpChug_ResetDefaults", "UI_SipGulpChug_ResetDefaults_tooltip",
         resetToDefaults)
 
