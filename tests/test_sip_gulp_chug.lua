@@ -288,9 +288,8 @@ check("options: sliders run 10 to 3000 ml in steps of 10, defaults on a step", s
 check("options: saved values reloaded at game start", modOptionsLoads == 0 and handlers.OnGameStart ~= nil)
 handlers.OnGameStart()
 check("options: OnGameStart reads ModOptions.ini", modOptionsLoads == 1)
-check("options page: help under each slider, then the reset button", table.concat(page, ",") ==
-    "SipAmount,UI_SipGulpChug_SipAmount_help,GulpAmount,UI_SipGulpChug_GulpAmount_help,"
-    .. "ChugMax,UI_SipGulpChug_ChugMax_help,ResetDefaults")
+check("options page: the sliders, one help text, then the reset button", table.concat(page, ",") ==
+    "SipAmount,GulpAmount,ChugMax,UI_SipGulpChug_Help,ResetDefaults")
 check("sliders: no tooltip, which the game never shows", controls.SipAmount.tooltip == nil
     and controls.GulpAmount.tooltip == nil and controls.ChugMax.tooltip == nil)
 

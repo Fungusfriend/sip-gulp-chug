@@ -37,8 +37,8 @@ is 0.1 × 2 L = **200 ml**.
   save them.
 
 Sliders from 10 to 3000 ml, in steps of 10. Keep Sip below Gulp below the Chug limit: a Gulp or Sip that drinks no less than
-the option above it is hidden. The help for each slider is a line of text below it, because the game never shows a slider's
-tooltip.
+the option above it is hidden. One help text below the sliders explains them, because the game never shows a
+slider's tooltip.
 
 The amounts are saved on each player's machine (`ModOptions.ini`), so in multiplayer each player chooses for themselves, and
 the server needs no change. They can be per player because the server drinks the fraction the client sends. The drinking
